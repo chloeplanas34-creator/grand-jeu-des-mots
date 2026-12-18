@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Grand Jeu des Mots — l'émission</title>
+<meta name="description" content="Le jeu télévisé des mots : 10 épreuves, un animateur, des candidats virtuels et une finale explosive.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div class="spots"><i></i><i></i><i></i><i></i></div>
+    <div class="scorebar">
+      <div class="sb team a" id="sbA"><span class="tn" id="tnA">Équipe rose</span><b id="scA">0</b></div>
+      <div class="sb mid">
+        <div class="logo">LE GRAND JEU <em>DES MOTS</em></div>
+        <div id="mancheLbl" class="manche">Plateau</div>
+        <div class="timer" id="timer" aria-label="Chronomètre">
+          <svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" id="timerFg" cx="22" cy="22" r="19"/></svg>
+          <span id="timerN">--</span>
+        </div>
+      </div>
+      <div class="sb team b" id="sbB"><b id="scB">0</b><span class="tn" id="tnB">Équipe bleue</span></div>
+    </div>
+    <div class="floor">
+      <div class="side a" id="sideA"></div>
+      <div class="hostWrap" id="hostWrap">
+        <svg id="host" viewBox="0 0 120 150" aria-hidden="true">
+          <defs><linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f77"/><stop offset="1" stop-color="#14163f"/></linearGradient></defs>
+          <path d="M14 150 C14 112 34 96 60 96 C86 96 106 112 106 150 Z" fill="url(#suit)" stroke="#ffc83d" stroke-width="1.5"/>
+          <path d="M60 96 L46 150 M60 96 L74 150" stroke="#ffc83d" stroke-width="1" opacity=".5"/>
+          <path d="M60 98 L48 104 L60 112 L72 104 Z" fill="#fff"/>
+          <path d="M52 100 L68 100 L60 108 Z" fill="#ff3e9a"/>
+          <rect x="52" y="82" width="16" height="16" rx="6" fill="#f2c6a0"/>
+          <ellipse cx="60" cy="58" rx="27" ry="31" fill="#f7d3b0"/>
+          <path d="M33 54 C32 26 52 18 66 22 C84 24 90 40 87 56 C84 44 78 38 64 38 C50 38 38 42 33 54 Z" fill="#3a2418"/>
+          <circle cx="50" cy="60" r="3.2" fill="#2a1a12"/><circle cx="70" cy="60" r="3.2" fill="#2a1a12"/>
+          <path d="M44 52 Q50 48 56 52 M64 52 Q70 48 76 52" stroke="#3a2418" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <ellipse id="mouth" cx="60" cy="76" rx="8" ry="3" fill="#8b2c3a"/>
+          <rect x="94" y="104" width="6" height="22" rx="3" fill="#cfd3ff"/><circle cx="97" cy="101" r="7" fill="#ff3e9a" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <div class="hostName">Victor Lamarque · l'animateur</div>
+      </div>
+      <div class="side b" id="sideB"></div>
+    </div>
+    <div class="hostSay" id="say" aria-live="polite"><p id="sayTxt"></p></div>
+    <div class="tools">
+      <button id="btnSound" class="tool" title="Effets sonores">🔊</button>
+    </div>
+  </div>
+  <main id="panel"></main>
+  <footer class="foot">Le Grand Jeu des Mots — un jeu inspiré des jeux télévisés de mots · questions originales</footer>
+</div>
+<div id="curtain"><div class="cin"><div class="cnum" id="cNum"></div><div class="cico" id="cIco"></div><div class="ctit" id="cTit"></div><div class="csub" id="cSub"></div></div></div>
+<canvas id="confetti"></canvas>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="core.js"></script>
+<script src="eps.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
